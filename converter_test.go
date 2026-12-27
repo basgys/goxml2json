@@ -200,3 +200,15 @@ func TestConvertISO(t *testing.T) {
 	// Assertion
 	assert.JSONEq(string(expected), res.String(), "Drumroll")
 }
+
+func TestConvertInvalidXML(t *testing.T) {
+	for _, input := range []string{
+		`<test> < <a>1</a> </test>`,
+		`<msg_content>&Acirc;</msg_content>`,
+		`<a>complete</a><b>`,
+	} {
+		buf, err := Convert(strings.NewReader(input))
+		assert.Error(t, err, input)
+		assert.Nil(t, buf, input)
+	}
+}
