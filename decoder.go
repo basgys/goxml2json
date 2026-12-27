@@ -77,9 +77,12 @@ func (dec *Decoder) Decode(root *Node) error {
 	}
 
 	for {
-		t, _ := xmlDec.Token()
-		if t == nil {
+		t, err := xmlDec.Token()
+		if err == io.EOF {
 			break
+		}
+		if err != nil {
+			return err
 		}
 
 		switch se := t.(type) {
